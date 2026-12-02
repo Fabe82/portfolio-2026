@@ -458,10 +458,21 @@ html, body {
   inset: -25%;
   width: 150%;
   height: 150%;
-  z-index: 1;
+  z-index: 2;
   animation: fluidDrift var(--fluid-dur, 9s) ease-in-out infinite alternate;
   animation-delay: var(--fluid-delay, 0s);
-  will-change: transform;
+  will-change: transform, opacity;
+}
+
+.portfolio-tile:not(.tile-contact) .tile-fluid-bg {
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.portfolio-tile:not(.tile-contact):hover .tile-fluid-bg,
+.portfolio-tile:not(.tile-contact):focus-visible .tile-fluid-bg {
+  opacity: 1;
 }
 
 /* Category 1: Logo (Light Lavender -> Deep Violet) */
@@ -498,6 +509,8 @@ html, body {
 
 /* Always-Visible Black Tile: O mně & Kontakt */
 .portfolio-tile.tile-contact .tile-fluid-bg {
+  z-index: 1;
+  opacity: 1;
   background:
     radial-gradient(circle at 20% 20%, #303036 0%, transparent 55%),
     radial-gradient(circle at 85% 85%, #09090b 0%, transparent 65%),
@@ -516,14 +529,14 @@ html, body {
   }
 }
 
-/* Hover Project Visual Crop Layer */
+/* Default Project Preview Image Layer (visible at rest; fluid gradient + info appear on hover) */
 .tile-hover-visual {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -538,21 +551,12 @@ html, body {
   display: block;
 }
 
-/* Bottom scrim on hover to guarantee 100% white text legibility */
-.tile-hover-visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 14, 0.62) 0%, rgba(10, 10, 14, 0.14) 48%, transparent 100%);
-}
-
 .portfolio-tile:hover .tile-hover-visual,
 .portfolio-tile:focus-visible .tile-hover-visual {
-  opacity: 1;
-  transform: scale(1);
+  transform: scale(1.04);
 }
 
-/* Small White Text in Bottom-Left Corner */
+/* Project Info & Title Overlay (revealed on hover over fluid category gradient; always visible on Contact tile) */
 .tile-caption {
   position: absolute;
   left: calc(14px * var(--ui-scale, 1));
@@ -562,18 +566,43 @@ html, body {
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   pointer-events: none;
+}
+
+.portfolio-tile:not(.tile-contact) .tile-caption {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-tile:not(.tile-contact):hover .tile-caption,
+.portfolio-tile:not(.tile-contact):focus-visible .tile-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tile-cat-line {
+  font-size: calc(0.66rem * var(--ui-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .tile-title {
   font-family: var(--font-body);
-  font-size: calc(clamp(0.76rem, 0.86vw, 0.88rem) * var(--ui-scale, 1));
-  font-weight: 500;
+  font-size: calc(clamp(0.8rem, 0.92vw, 0.96rem) * var(--ui-scale, 1));
+  font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.01em;
   color: #ffffff;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.14);
+}
+
+.portfolio-tile.tile-contact .tile-caption {
+  opacity: 1;
+  transform: none;
 }
 
 .portfolio-tile.tile-contact .tile-title {
@@ -581,16 +610,25 @@ html, body {
 }
 
 .tile-meta-hover {
-  font-size: 0.68rem;
+  font-size: calc(0.7rem * var(--ui-scale, 1));
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.84);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  color: rgba(255, 255, 255, 0.88);
   margin-top: 2px;
 }
 
-.portfolio-tile:hover .tile-meta-hover {
+.portfolio-tile:not(.tile-contact) .tile-meta-hover {
+  opacity: 0.92;
+  transform: none;
+}
+
+.portfolio-tile.tile-contact .tile-meta-hover {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.portfolio-tile.tile-contact:hover .tile-meta-hover,
+.portfolio-tile.tile-contact:focus-visible .tile-meta-hover {
   opacity: 1;
   transform: translateY(0);
 }

@@ -385,11 +385,12 @@ function createTileElement(item, indexOffset = 0) {
     el.setAttribute("tabindex", "0");
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", "O mně a Kontakt — vždy viditelná dlaždice");
+    const contactTitleHtml = escapeHtml(item.title || "O mně &\nKontakt").replace(/\n/g, "<br>");
     el.innerHTML = `
       <div class="tile-fluid-bg"></div>
       <div class="contact-badge" title="Vždy po ruce">↗</div>
       <div class="tile-caption">
-        <div class="tile-title">O mně &amp;<br>Kontakt</div>
+        <div class="tile-title">${contactTitleHtml}</div>
         <div class="tile-meta-hover">Ideamaker · Art Director · Designer</div>
       </div>
     `;
@@ -417,17 +418,21 @@ function createTileElement(item, indexOffset = 0) {
   el.setAttribute("role", "button");
 
   const hoverVisualContent = item.hoverImage
-    ? `<img src="${item.hoverImage}" style="width:100%; height:100%; object-fit:cover;">`
+    ? `<img src="${item.hoverImage}" alt="${escapeHtml(item.title)}" style="width:100%; height:100%; object-fit:cover;">`
     : getProjectHoverSVG(item);
 
+  const catYearLine = [catInfo.label, item.year].filter(Boolean).map(escapeHtml).join(" · ");
+  const clientRoleLine = [item.client, item.role].filter(Boolean).map(escapeHtml).join(" · ");
+
   el.innerHTML = `
-    <div class="tile-fluid-bg"></div>
     <div class="tile-hover-visual">
       ${hoverVisualContent}
     </div>
+    <div class="tile-fluid-bg"></div>
     <div class="tile-caption">
+      ${catYearLine ? `<div class="tile-cat-line">${catYearLine}</div>` : ""}
       <div class="tile-title">${escapeHtml(item.title)}</div>
-      <div class="tile-meta-hover">${escapeHtml(catInfo.label)} · ${escapeHtml(item.role)} · ${escapeHtml(item.year)}</div>
+      ${clientRoleLine ? `<div class="tile-meta-hover">${clientRoleLine}</div>` : ""}
     </div>
   `;
 
